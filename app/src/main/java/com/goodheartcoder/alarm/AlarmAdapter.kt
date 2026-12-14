@@ -62,7 +62,7 @@ class AlarmAdapter(
                 R.string.day_mon, R.string.day_tue, R.string.day_wed, R.string.day_thu,
                 R.string.day_fri, R.string.day_sat, R.string.day_sun
             )
-            return labels.mapIndexedNotNull { index, label ->
+            return labels.toList().mapIndexedNotNull { index, label ->
                 if ((mask and (1 shl index)) != 0) context.getString(label) else null
             }.joinToString(" ")
         }

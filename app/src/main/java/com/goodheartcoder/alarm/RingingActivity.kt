@@ -15,7 +15,7 @@ class RingingActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.stopButton).setOnClickListener { stopAlarm() }
     }
 
-    override fun onNewIntent(intent: android.content.Intent?) {
+    override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         updateTime(intent)
