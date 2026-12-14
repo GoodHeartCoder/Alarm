@@ -39,13 +39,13 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             app:singleSelection="false">
-            <com.google.android.material.button.MaterialButton android:id="@+id/dayMon" style="@style/DayToggle" android:text="@string/day_mon" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/dayTue" style="@style/DayToggle" android:text="@string/day_tue" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/dayWed" style="@style/DayToggle" android:text="@string/day_wed" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/dayThu" style="@style/DayToggle" android:text="@string/day_thu" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/dayFri" style="@style/DayToggle" android:text="@string/day_fri" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/daySat" style="@style/DayToggle" android:text="@string/day_sat" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/daySun" style="@style/DayToggle" android:text="@string/day_sun" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/dayMon" style="@style/DayToggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_mon" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/dayTue" style="@style/DayToggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_tue" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/dayWed" style="@style/DayToggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_wed" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/dayThu" style="@style/DayToggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_thu" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/dayFri" style="@style/DayToggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_fri" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/daySat" style="@style/DayToggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_sat" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/daySun" style="@style/DayToggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_sun" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
         <TextView
             android:layout_width="wrap_content"
