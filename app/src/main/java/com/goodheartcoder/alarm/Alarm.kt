@@ -9,7 +9,12 @@ data class Alarm(
     val daysMask: Int,
     val enabled: Boolean,
     val soundUri: String?,
-    val gentleWake: Boolean
+    val gentleWake: Boolean,
+    val startVolumePercent: Int = 100,
+    val loudDurationSeconds: Long = 15L,
+    val quietVolumePercent: Int = 35,
+    val quietDurationSeconds: Long = 7L * 60L,
+    val finalVolumePercent: Int = 100
 )
 
 object AlarmJson {
@@ -22,6 +27,11 @@ object AlarmJson {
             put("enabled", alarm.enabled)
             put("soundUri", alarm.soundUri)
             put("gentleWake", alarm.gentleWake)
+            put("startVolumePercent", alarm.startVolumePercent)
+            put("loudDurationSeconds", alarm.loudDurationSeconds)
+            put("quietVolumePercent", alarm.quietVolumePercent)
+            put("quietDurationSeconds", alarm.quietDurationSeconds)
+            put("finalVolumePercent", alarm.finalVolumePercent)
         }.toString()
     }
 
@@ -39,7 +49,12 @@ object AlarmJson {
                             daysMask = item.optInt("daysMask", 0),
                             enabled = item.optBoolean("enabled", false),
                             soundUri = item.optString("soundUri").takeUnless { it.isBlank() || it == "null" },
-                            gentleWake = item.optBoolean("gentleWake", true)
+                            gentleWake = item.optBoolean("gentleWake", true),
+                            startVolumePercent = item.optInt("startVolumePercent", 100).coerceIn(0, 100),
+                            loudDurationSeconds = item.optLong("loudDurationSeconds", 15L).coerceAtLeast(1L),
+                            quietVolumePercent = item.optInt("quietVolumePercent", 35).coerceIn(0, 100),
+                            quietDurationSeconds = item.optLong("quietDurationSeconds", 7L * 60L).coerceAtLeast(1L),
+                            finalVolumePercent = item.optInt("finalVolumePercent", 100).coerceIn(0, 100)
                         )
                     )
                 }

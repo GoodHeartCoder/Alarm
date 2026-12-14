@@ -51,15 +51,33 @@ class RingingService : Service() {
         if (mediaPlayer == null) {
             val soundUri = intent?.getStringExtra(EXTRA_SOUND_URI)?.let(Uri::parse)
             val gentleWake = intent?.getBooleanExtra(EXTRA_GENTLE_WAKE, true) ?: true
-            startPlayback(soundUri, gentleWake)
+            val startVolume = intent?.getIntExtra(EXTRA_START_VOLUME, DEFAULT_START_VOLUME_PERCENT)
+                ?: DEFAULT_START_VOLUME_PERCENT
+            val loudDuration = intent?.getLongExtra(EXTRA_LOUD_DURATION, LOUD_START_SECONDS)
+                ?: LOUD_START_SECONDS
+            val quietVolume = intent?.getIntExtra(EXTRA_QUIET_VOLUME, QUIET_VOLUME_PERCENT)
+                ?: QUIET_VOLUME_PERCENT
+            val quietDuration = intent?.getLongExtra(EXTRA_QUIET_DURATION, QUIET_DURATION_SECONDS)
+                ?: QUIET_DURATION_SECONDS
+            val finalVolume = intent?.getIntExtra(EXTRA_FINAL_VOLUME, DEFAULT_FINAL_VOLUME_PERCENT)
+                ?: DEFAULT_FINAL_VOLUME_PERCENT
+            startPlayback(soundUri, gentleWake, startVolume, loudDuration, quietVolume, quietDuration, finalVolume)
         }
         return START_NOT_STICKY
     }
 
-    private fun startPlayback(soundUri: Uri?, gentleWake: Boolean) {
+    private fun startPlayback(
+        soundUri: Uri?,
+        gentleWake: Boolean,
+        startVolumePercent: Int,
+        loudDurationSeconds: Long,
+        quietVolumePercent: Int,
+        quietDurationSeconds: Long,
+        finalVolumePercent: Int
+    ) {
         val manager = audioManager ?: return
         originalVolume = manager.getStreamVolume(AudioManager.STREAM_ALARM)
-        setAlarmVolume(100)
+        setAlarmVolume(if (gentleWake) startVolumePercent else 100)
 
         val player = MediaPlayer()
         try {
@@ -80,10 +98,12 @@ class RingingService : Service() {
         }
 
         if (gentleWake) {
-            handler.postDelayed({ setAlarmVolume(QUIET_VOLUME_PERCENT) }, LOUD_START_SECONDS * 1000L)
+            val loudSeconds = if (TEST_MODE) LOUD_START_SECONDS else loudDurationSeconds.coerceAtLeast(1L)
+            val quietSeconds = if (TEST_MODE) TEST_QUIET_SECONDS else quietDurationSeconds.coerceAtLeast(1L)
+            handler.postDelayed({ setAlarmVolume(quietVolumePercent) }, loudSeconds * 1000L)
             handler.postDelayed(
-                { setAlarmVolume(100) },
-                (LOUD_START_SECONDS + quietDurationSeconds()) * 1000L
+                { setAlarmVolume(finalVolumePercent) },
+                (loudSeconds + quietSeconds) * 1000L
             )
         }
     }
@@ -109,7 +129,7 @@ class RingingService : Service() {
     private fun setAlarmVolume(percent: Int) {
         val manager = audioManager ?: return
         val maximum = manager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
-        val target = (maximum * percent / 100f).toInt().coerceIn(1, maximum)
+        val target = (maximum * percent.coerceIn(0, 100) / 100f).toInt().coerceIn(0, maximum)
         manager.setStreamVolume(AudioManager.STREAM_ALARM, target, 0)
     }
 
@@ -181,8 +201,6 @@ class RingingService : Service() {
         }
     }
 
-    private fun quietDurationSeconds(): Long = if (TEST_MODE) TEST_QUIET_SECONDS else QUIET_DURATION_MINUTES * 60L
-
     override fun onDestroy() {
         stopRinging()
         wakeLock?.let { if (it.isHeld) it.release() }
@@ -195,11 +213,18 @@ class RingingService : Service() {
         const val EXTRA_DISPLAY_TIME = "display_time"
         const val EXTRA_SOUND_URI = "sound_uri"
         const val EXTRA_GENTLE_WAKE = "gentle_wake"
+        const val EXTRA_START_VOLUME = "start_volume"
+        const val EXTRA_LOUD_DURATION = "loud_duration"
+        const val EXTRA_QUIET_VOLUME = "quiet_volume"
+        const val EXTRA_QUIET_DURATION = "quiet_duration"
+        const val EXTRA_FINAL_VOLUME = "final_volume"
         const val ACTION_STOP = "com.goodheartcoder.alarm.STOP"
 
+        const val DEFAULT_START_VOLUME_PERCENT = 100
         const val LOUD_START_SECONDS = 15L
         const val QUIET_VOLUME_PERCENT = 35
-        const val QUIET_DURATION_MINUTES = 7L
+        const val QUIET_DURATION_SECONDS = 7L * 60L
+        const val DEFAULT_FINAL_VOLUME_PERCENT = 100
         const val TEST_MODE = false
         private const val TEST_QUIET_SECONDS = 20L
         private const val CHANNEL_ID = "alarm_ringing"

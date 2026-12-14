@@ -10,8 +10,8 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.switchmaterial.SwitchMaterial
+import com.google.android.material.textfield.TextInputEditText
 import java.util.Calendar
 
 class EditAlarmActivity : AppCompatActivity() {
@@ -23,9 +23,13 @@ class EditAlarmActivity : AppCompatActivity() {
 
     private lateinit var timeButton: MaterialButton
     private lateinit var soundName: TextView
-    private lateinit var dayGroup: MaterialButtonToggleGroup
     private lateinit var gentleWake: SwitchMaterial
     private lateinit var dayButtons: List<MaterialButton>
+    private lateinit var startVolumeInput: TextInputEditText
+    private lateinit var loudDurationInput: TextInputEditText
+    private lateinit var quietVolumeInput: TextInputEditText
+    private lateinit var quietDurationInput: TextInputEditText
+    private lateinit var finalVolumeInput: TextInputEditText
 
     private val systemSoundPicker = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -68,8 +72,12 @@ class EditAlarmActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.editTitle).setText(if (existing == null) R.string.new_alarm else R.string.edit_alarm)
         timeButton = findViewById(R.id.timeButton)
         soundName = findViewById(R.id.soundName)
-        dayGroup = findViewById(R.id.dayToggleGroup)
         gentleWake = findViewById(R.id.gentleWakeSwitch)
+        startVolumeInput = findViewById(R.id.startVolumeInput)
+        loudDurationInput = findViewById(R.id.loudDurationInput)
+        quietVolumeInput = findViewById(R.id.quietVolumeInput)
+        quietDurationInput = findViewById(R.id.quietDurationInput)
+        finalVolumeInput = findViewById(R.id.finalVolumeInput)
         dayButtons = listOf(
             findViewById(R.id.dayMon), findViewById(R.id.dayTue), findViewById(R.id.dayWed),
             findViewById(R.id.dayThu), findViewById(R.id.dayFri), findViewById(R.id.daySat),
@@ -79,6 +87,13 @@ class EditAlarmActivity : AppCompatActivity() {
             dayButtons.forEachIndexed { index, button -> button.isChecked = it.daysMask and (1 shl index) != 0 }
             gentleWake.isChecked = it.gentleWake
         }
+        startVolumeInput.setText((existing?.startVolumePercent ?: DEFAULT_START_VOLUME_PERCENT).toString())
+        loudDurationInput.setText((existing?.loudDurationSeconds ?: DEFAULT_LOUD_DURATION_SECONDS).toString())
+        quietVolumeInput.setText((existing?.quietVolumePercent ?: DEFAULT_QUIET_VOLUME_PERCENT).toString())
+        quietDurationInput.setText((existing?.quietDurationSeconds ?: DEFAULT_QUIET_DURATION_SECONDS).toString())
+        finalVolumeInput.setText((existing?.finalVolumePercent ?: DEFAULT_FINAL_VOLUME_PERCENT).toString())
+        gentleWake.setOnCheckedChangeListener { _, checked -> setPatternInputsEnabled(checked) }
+        setPatternInputsEnabled(gentleWake.isChecked)
         updateTimeLabel()
         updateSoundName()
 
@@ -127,6 +142,11 @@ class EditAlarmActivity : AppCompatActivity() {
     private fun saveAlarm(existing: Boolean) {
         var daysMask = 0
         dayButtons.forEachIndexed { index, button -> if (button.isChecked) daysMask = daysMask or (1 shl index) }
+        val startVolume = readNumber(startVolumeInput, DEFAULT_START_VOLUME_PERCENT, 0, 100)
+        val loudDuration = readNumber(loudDurationInput, DEFAULT_LOUD_DURATION_SECONDS, 1, MAX_PATTERN_SECONDS)
+        val quietVolume = readNumber(quietVolumeInput, DEFAULT_QUIET_VOLUME_PERCENT, 0, 100)
+        val quietDuration = readNumber(quietDurationInput, DEFAULT_QUIET_DURATION_SECONDS, 1, MAX_PATTERN_SECONDS)
+        val finalVolume = readNumber(finalVolumeInput, DEFAULT_FINAL_VOLUME_PERCENT, 0, 100)
         store.save(
             Alarm(
                 id = alarmId,
@@ -135,14 +155,38 @@ class EditAlarmActivity : AppCompatActivity() {
                 daysMask = daysMask,
                 enabled = if (existing) store.get(alarmId)?.enabled ?: true else true,
                 soundUri = soundUri?.toString(),
-                gentleWake = gentleWake.isChecked
+                gentleWake = gentleWake.isChecked,
+                startVolumePercent = startVolume,
+                loudDurationSeconds = loudDuration,
+                quietVolumePercent = quietVolume,
+                quietDurationSeconds = quietDuration,
+                finalVolumePercent = finalVolume
             )
         )
         AlarmScheduler.rescheduleAll(this)
         finish()
     }
 
+    private fun readNumber(input: TextInputEditText, fallback: Long, minimum: Long, maximum: Long): Long {
+        return input.text?.toString()?.trim()?.toLongOrNull()?.coerceIn(minimum, maximum) ?: fallback
+    }
+
+    private fun readNumber(input: TextInputEditText, fallback: Int, minimum: Int, maximum: Int): Int {
+        return input.text?.toString()?.trim()?.toIntOrNull()?.coerceIn(minimum, maximum) ?: fallback
+    }
+
+    private fun setPatternInputsEnabled(enabled: Boolean) {
+        listOf(startVolumeInput, loudDurationInput, quietVolumeInput, quietDurationInput, finalVolumeInput)
+            .forEach { it.isEnabled = enabled }
+    }
+
     companion object {
         const val EXTRA_ALARM_ID = "edit_alarm_id"
+        private const val DEFAULT_START_VOLUME_PERCENT = 100
+        private const val DEFAULT_LOUD_DURATION_SECONDS = 15L
+        private const val DEFAULT_QUIET_VOLUME_PERCENT = 35
+        private const val DEFAULT_QUIET_DURATION_SECONDS = 7L * 60L
+        private const val DEFAULT_FINAL_VOLUME_PERCENT = 100
+        private const val MAX_PATTERN_SECONDS = 24L * 60L * 60L
     }
 }

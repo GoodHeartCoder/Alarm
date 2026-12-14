@@ -24,6 +24,11 @@ class AlarmReceiver : BroadcastReceiver() {
             .putExtra(RingingService.EXTRA_DISPLAY_TIME, formatTime(context, alarm.hour, alarm.minute))
             .putExtra(RingingService.EXTRA_SOUND_URI, alarm.soundUri)
             .putExtra(RingingService.EXTRA_GENTLE_WAKE, alarm.gentleWake)
+            .putExtra(RingingService.EXTRA_START_VOLUME, alarm.startVolumePercent)
+            .putExtra(RingingService.EXTRA_LOUD_DURATION, alarm.loudDurationSeconds)
+            .putExtra(RingingService.EXTRA_QUIET_VOLUME, alarm.quietVolumePercent)
+            .putExtra(RingingService.EXTRA_QUIET_DURATION, alarm.quietDurationSeconds)
+            .putExtra(RingingService.EXTRA_FINAL_VOLUME, alarm.finalVolumePercent)
         ContextCompat.startForegroundService(context, serviceIntent)
     }
 

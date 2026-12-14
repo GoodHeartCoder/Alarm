@@ -19,6 +19,12 @@
     <string name="default_alarm_sound">Default alarm sound</string>
     <string name="gentle_wake_pattern">Gentle wake pattern</string>
     <string name="gentle_wake_summary">Loud, then comfortable, then loud again</string>
+    <string name="pattern_settings">Wake pattern settings</string>
+    <string name="start_volume">Start volume (%)</string>
+    <string name="loud_duration">Start duration (seconds)</string>
+    <string name="quiet_volume">Quiet volume (%)</string>
+    <string name="quiet_duration">Quiet duration (seconds)</string>
+    <string name="final_volume">Final volume (%)</string>
     <string name="stop">STOP</string>
     <string name="alarm_ringing">Alarm ringing</string>
     <string name="alarm_channel_name">Alarms</string>
