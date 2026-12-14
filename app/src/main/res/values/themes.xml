@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Alarm" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/alarm_background</item>
+        <item name="android:navigationBarColor">@color/alarm_background</item>
+        <item name="android:colorAccent">@color/alarm_accent</item>
+        <item name="colorPrimary">@color/alarm_accent</item>
+        <item name="colorPrimaryVariant">@color/alarm_accent_dark</item>
+        <item name="colorOnPrimary">#1D1A20</item>
+        <item name="android:windowBackground">@color/alarm_background</item>
+    </style>
+    <style name="DayToggle" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">5dp</item>
+        <item name="android:paddingEnd">5dp</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

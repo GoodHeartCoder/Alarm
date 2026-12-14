@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alarm</string>
+    <string name="alarms_title">Alarms</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="no_alarms">No alarms yet</string>
+    <string name="once">Once</string>
+    <string name="delete_alarm">Delete alarm</string>
+    <string name="delete_alarm_message">Delete this alarm?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="new_alarm">New alarm</string>
+    <string name="repeat_days">Repeat days</string>
+    <string name="sound">Sound</string>
+    <string name="choose_system_sound">Choose system sound</string>
+    <string name="choose_audio_file">Choose audio file</string>
+    <string name="default_alarm_sound">Default alarm sound</string>
+    <string name="gentle_wake_pattern">Gentle wake pattern</string>
+    <string name="gentle_wake_summary">Loud, then comfortable, then loud again</string>
+    <string name="stop">STOP</string>
+    <string name="alarm_ringing">Alarm ringing</string>
+    <string name="alarm_channel_name">Alarms</string>
+    <string name="alarm_channel_description">Alarm sounds and ringing controls</string>
+    <string name="permission_title">Make alarms reliable</string>
+    <string name="permission_message">Alarm needs one-time system access to ring on time while your phone is locked or saving battery. Tap Continue, allow each setting, then return here.</string>
+    <string name="continue_text">Continue</string>
+    <string name="later">Later</string>
+    <string name="day_mon">Mon</string>
+    <string name="day_tue">Tue</string>
+    <string name="day_wed">Wed</string>
+    <string name="day_thu">Thu</string>
+    <string name="day_fri">Fri</string>
+    <string name="day_sat">Sat</string>
+    <string name="day_sun">Sun</string>
+</resources>
